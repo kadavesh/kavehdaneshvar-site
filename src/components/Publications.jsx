@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { publications, topics } from '../data.js';
+import { publications, topics, selected } from '../data.js';
 
 const ME = 'Daneshvar, K.';
+const isSelected = (p) => selected.some((start) => p.title.startsWith(start));
 
 function Authors({ text }) {
   const parts = text.split(ME);
@@ -18,6 +19,7 @@ function Authors({ text }) {
 }
 
 export default function Publications() {
+  const [all, setAll] = useState(false);
   const [topic, setTopic] = useState('All');
   const [leadOnly, setLeadOnly] = useState(false);
   const [query, setQuery] = useState('');
@@ -26,11 +28,12 @@ export default function Publications() {
     const q = query.trim().toLowerCase();
     return publications.filter(
       (p) =>
+        (all || isSelected(p)) &&
         (topic === 'All' || p.topic === topic) &&
         (!leadOnly || p.lead) &&
         (!q || `${p.title} ${p.venue} ${p.authors} ${p.year}`.toLowerCase().includes(q))
     );
-  }, [topic, leadOnly, query]);
+  }, [all, topic, leadOnly, query]);
 
   const reset = () => {
     setTopic('All');
@@ -40,7 +43,7 @@ export default function Publications() {
 
   return (
     <div className="pubs">
-      <div className="pub-controls">
+      {all && <div className="pub-controls">
         <div className="chips" role="group" aria-label="Filter by topic">
           {['All', ...topics].map((t) => (
             <button
@@ -72,7 +75,7 @@ export default function Publications() {
         <p className="muted small" aria-live="polite">
           Showing {shown.length} of {publications.length}
         </p>
-      </div>
+      </div>}
 
       {shown.length === 0 ? (
         <div className="empty">
@@ -105,7 +108,17 @@ export default function Publications() {
           })}
         </ol>
       )}
-      <p className="small muted">Titles link to Google Scholar.</p>
+      <button
+        type="button"
+        className="text-button"
+        aria-expanded={all}
+        onClick={() => {
+          setAll(!all);
+          reset();
+        }}
+      >
+        {all ? 'Show selected publications' : `Show all ${publications.length} publications`}
+      </button>
     </div>
   );
 }

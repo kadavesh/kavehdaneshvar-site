@@ -1,16 +1,44 @@
-import { profile, about, talks, patents, service, education } from './data.js';
+import { profile, discoveries, earlier, talks, patents, service, education } from './data.js';
 import ThemeToggle from './components/ThemeToggle.jsx';
-import Strand from './components/Strand.jsx';
-import Work from './components/Work.jsx';
+import Timeline from './components/Timeline.jsx';
+import Record from './components/Record.jsx';
 import Publications from './components/Publications.jsx';
-import Contact from './components/Contact.jsx';
+
+const scholarSearch = (q) => `https://scholar.google.com/scholar?q=${encodeURIComponent(q)}`;
+
+function LinkedIn() {
+  if (!profile.linkedin) {
+    return <span className="button pending">LinkedIn link to be added</span>;
+  }
+  return (
+    <a className="button" href={profile.linkedin} target="_blank" rel="noreferrer">
+      Connect on LinkedIn
+    </a>
+  );
+}
 
 function Section({ id, title, children }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="section-title">{title}</h2>
+      <h2 id={`${id}-title`}>{title}</h2>
       <div className="section-body">{children}</div>
     </section>
+  );
+}
+
+function Rows({ items }) {
+  return (
+    <ul className="rows">
+      {items.map(({ when, what, where }) => (
+        <li key={what + when}>
+          <span className="when">{when}</span>
+          <span>
+            {what}
+            <span className="where">{where}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -19,107 +47,92 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="masthead">
-        <a className="monogram" href="#top" aria-label="Kaveh Daneshvar, home">KD</a>
         <nav aria-label="Sections">
-          <a href="#about">About</a>
+          <a href="#track-record">Track record</a>
+          <a href="#science">Science</a>
           <a href="#work">Work</a>
-          <a href="#publications">Publications</a>
-          <a href="#contact">Contact</a>
+          <a href="#background">Background</a>
         </nav>
         <ThemeToggle />
       </header>
 
       <main id="main">
-        <div className="hero" id="top">
-          <h1 className="name">
-            {profile.name}
-            <span className="credential">, {profile.credential}</span>
+        <div className="hero">
+          <h1>
+            {profile.name}, <span className="credential">{profile.credential}</span>
           </h1>
-          <p className="role">{profile.role}</p>
           <p className="lede">{profile.lede}</p>
-          <p className="place">{profile.location}</p>
-          <Strand />
+          <div className="hero-foot">
+            <p className="role">{profile.role}</p>
+            <LinkedIn />
+          </div>
+          <Timeline />
         </div>
 
-        <Section id="about" title="About">
-          {about.map((p, i) => <p key={i} className="prose">{p}</p>)}
-          <ul className="inline-links">
-            {profile.links.map((l) => (
-              <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer">{l.label}</a></li>
-            ))}
-          </ul>
+        <Section id="track-record" title="Track record">
+          <Record />
         </Section>
 
-        <Section id="work" title="Work">
-          <Work />
-        </Section>
-
-        <Section id="publications" title="Publications">
-          <Publications />
-        </Section>
-
-        <Section id="talks" title="Talks and patents">
-          <div className="two-col">
-            <div>
-              <h3 className="sub">Selected talks</h3>
-              <ul className="plain-list">
-                {talks.map((t) => (
-                  <li key={t.title + t.year}>
-                    <span className="year">{t.year}</span>
-                    <span>
-                      {t.title}
-                      <span className="muted">, {t.place}{t.invited ? ' (invited)' : ''}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="sub">Patent applications</h3>
-              <ul className="plain-list">
-                {patents.map((p) => (
-                  <li key={p.title}>
-                    <span>
-                      {p.title}
-                      <span className="muted">, {p.org}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Section>
-
-        <Section id="service" title="Teaching and advising">
-          {service.map((s) => (
-            <div key={s.title} className="entry-simple">
-              <h3 className="entry-title">{s.title}</h3>
-              <p className="muted small">{s.years}</p>
-              <p className="prose">{s.text}</p>
-            </div>
+        <Section id="science" title="Science">
+          {discoveries.map((d) => (
+            <article key={d.name} className="discovery">
+              <h3>
+                <span className="gene">{d.name}</span>
+                {d.title}
+              </h3>
+              <p>{d.text}</p>
+              <p className="small">
+                <a href={scholarSearch(d.query)} target="_blank" rel="noreferrer">{d.source}</a>
+              </p>
+            </article>
           ))}
         </Section>
 
-        <Section id="education" title="Education">
-          <ul className="plain-list">
-            {education.map((e) => (
-              <li key={e.degree}>
-                <span className="year">{e.years.slice(-4)}</span>
-                <span>
-                  {e.degree}
-                  <span className="muted">, {e.school}. {e.field}.</span>
-                </span>
+        <Section id="work" title="Work">
+          <h3 className="sub">Publications</h3>
+          <Publications />
+          <p>
+            <a href={profile.scholar} target="_blank" rel="noreferrer">Full list and citations on Google Scholar</a>
+          </p>
+
+          <h3 className="sub">Patent applications</h3>
+          <ul className="plain">
+            {patents.map((p) => (
+              <li key={p.title}>
+                {p.title}
+                <span className="where">{p.org}</span>
               </li>
             ))}
           </ul>
+
+          <h3 className="sub">Selected talks</h3>
+          <Rows
+            items={talks.map((t) => ({
+              when: t.year,
+              what: t.title,
+              where: `${t.place}${t.invited ? ', invited' : ''}`,
+            }))}
+          />
         </Section>
 
-        <Section id="contact" title="Contact">
-          <Contact />
+        <Section id="background" title="Background">
+          <h3 className="sub">Earlier roles</h3>
+          <Rows items={earlier.map((e) => ({ when: e.dates, what: e.role, where: e.org }))} />
+          <h3 className="sub">Teaching and advising</h3>
+          <Rows items={service.map((s) => ({ when: s.years, what: s.title, where: s.text }))} />
+          <h3 className="sub">Education</h3>
+          <Rows
+            items={education.map((e) => ({
+              when: e.years,
+              what: `${e.degree} (${e.field.toLowerCase()})`,
+              where: e.school,
+            }))}
+          />
         </Section>
       </main>
 
       <footer className="footer">
+        <LinkedIn />
         <p>© {new Date().getFullYear()} {profile.name}</p>
       </footer>
     </>

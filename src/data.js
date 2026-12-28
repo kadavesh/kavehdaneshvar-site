@@ -4,95 +4,119 @@ export const profile = {
   name: 'Kaveh Daneshvar',
   credential: 'Ph.D.',
   role: 'Venture Originator at Flagship Pioneering',
-  location: 'Cambridge, Massachusetts',
   lede:
-    'Scientist and company builder working on RNA medicine and machine-learning-guided protein engineering.',
-  links: [
-    {
-      label: 'Google Scholar',
-      href: 'https://scholar.google.com/scholar?q=%22K+Daneshvar%22+RNA',
-    },
-    // Add LinkedIn or others here, for example:
-    // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-handle' },
-  ],
+    'Scientist and company builder, with deep roots in RNA and protein science, biotech R&D leadership and new venture creation.',
+  // Paste your LinkedIn profile address between the quotes. It appears at the top and bottom of the page.
+  linkedin: '',
+  scholar: 'https://scholar.google.com/citations?user=bRRmrVMAAAAJ&hl=en',
 };
 
-export const about = [
-  'Kaveh Daneshvar is a scientist and entrepreneur working where RNA biology, protein engineering and machine learning meet. He is a Venture Originator at Flagship Pioneering, where he shapes new companies from early scientific ideas.',
-  'Before Flagship, he co-founded WayBio, led precision editing research at Arbor Biotechnologies, and was the third hire at Tome Biosciences, where he helped build the platform and data package behind its Series A and Series B.',
-  'He trained in RNA biology at Harvard Medical School and Massachusetts General Hospital, where he discovered long noncoding RNAs that control stem cell fate and drive liver fibrosis. He has taught RNA biology and therapeutics at Harvard and advises on technical diligence for early-stage investments.',
+// The three lanes of the timeline at the top of the page.
+export const lanes = [
+  { id: 'science', label: 'Science' },
+  { id: 'leadership', label: 'Biotech leadership' },
+  { id: 'venture', label: 'Venture creation' },
 ];
 
-export const experience = [
+export const range = { from: 2007, to: 2027 };
+
+// from / to are decimal years (2021.5 is mid-2021). "target" is the section the bar jumps to.
+export const spans = [
+  { lane: 'science', from: 2007, to: 2012.6, short: 'Ph.D.', name: 'Ph.D. in molecular genetics, UNC Charlotte', dates: '2007 to 2012', target: 'background' },
+  { lane: 'science', from: 2012.75, to: 2020.25, short: 'Harvard and MGH', name: 'Harvard Medical School and MGH, RNA biology', dates: '2012 to 2020', target: 'science' },
+  { lane: 'leadership', from: 2021.45, to: 2024.0, short: 'Tome', name: 'Tome Biosciences, Director of Platform Innovations', dates: '2021 to 2024', target: 'tome' },
+  { lane: 'leadership', from: 2024.0, to: 2024.67, short: 'Arbor', name: 'Arbor Biotechnologies, Head of Precision Editing', dates: '2024', target: 'arbor' },
+  { lane: 'venture', from: 2020.25, to: 2021.45, short: 'VL59', name: 'Flagship Pioneering, Venture Lab 59', dates: '2020 to 2021', target: 'background' },
+  { lane: 'venture', from: 2024.67, to: 2026.67, short: 'WayBio', name: 'WayBio, Co-founder', dates: '2024 to 2026', target: 'waybio' },
+  { lane: 'venture', from: 2026.67, to: 2027, short: 'Flagship', name: 'Flagship Pioneering, Venture Originator', dates: 'Since September 2026', target: 'flagship' },
+];
+
+export const record = [
   {
+    id: 'flagship',
+    lane: 'venture',
     org: 'Flagship Pioneering',
     role: 'Venture Originator',
-    start: 'Sep 2026',
-    end: 'Present',
-    summary: 'Originating new companies from early scientific hypotheses.',
+    dates: 'Sep 2026 to present',
+    outcome: 'Creating new biotechnology companies.',
     details: [],
   },
   {
+    id: 'waybio',
+    lane: 'venture',
     org: 'WayBio',
     role: 'Co-founder, Head of Platform',
-    start: 'Sep 2024',
-    end: '2026',
-    summary: 'Took the company from thesis to revenue.',
+    dates: '2024 to 2026',
+    outcome: 'Co-founded the company and took it from thesis to revenue.',
     details: [
-      'Led a pre-seed raise, lab buildout, team assembly and development of the platform technologies.',
-      'Built a high-throughput, automation-first DNA assembly platform, combining a novel artificial restriction enzyme with a licensed assembly technology, to support clients running ML-guided protein and RNA engineering.',
+      'Led a pre-seed raise, lab buildout, team assembly and platform development.',
+      'Built a high-throughput, automation-first DNA assembly platform supporting clients in ML-guided protein and RNA engineering.',
     ],
   },
   {
+    id: 'arbor',
+    lane: 'leadership',
     org: 'Arbor Biotechnologies',
     role: 'Senior Director, Head of Precision Editing',
-    start: 'Jan 2024',
-    end: 'Sep 2024',
-    summary: 'Led a 14-person R&D organization across four teams.',
+    dates: '2024',
+    outcome: 'Led a 14-person R&D organization whose work enabled cardiovascular and CNS partnerships.',
     details: [
-      'Engineered a new class of compact genome editing enzymes that enabled cardiovascular and CNS partnerships.',
+      'Engineered a new class of compact genome editing enzymes.',
       'Moved protein engineering from rational design to AI-guided workflows, cutting iteration cycle time by 30%.',
-      'Represented Arbor with biopharma partners and investors, and led scientific diligence on two acquisition targets.',
+      'Represented Arbor in discussions with biopharma partners and investors.',
     ],
   },
   {
+    id: 'tome',
+    lane: 'leadership',
     org: 'Tome Biosciences',
-    role: 'Director of Platform Innovations',
-    note: 'Principal Scientist, 2021 to 2022',
-    start: 'Jun 2021',
-    end: 'Jan 2024',
-    summary: 'Third hire. Built R&D from the ground up.',
+    role: 'Director of Platform Innovations, previously Principal Scientist',
+    dates: '2021 to 2024',
+    outcome: 'Third hire. Delivered the data and IP package that secured Series A and Series B funding.',
     details: [
-      'Delivered the data and IP package that secured Series A and Series B funding.',
+      'Built the R&D infrastructure from the ground up.',
       'Led RNA and protein design optimization using rational and machine-learning-guided approaches.',
-      'Directed a five-scientist team through a 12-month evaluation of a licensed RNA/LNP gene-insertion platform, including in vivo CAR-T proof of concept, and delivered the go/no-go recommendation.',
     ],
+  },
+];
+
+export const discoveries = [
+  {
+    name: 'TILAM',
+    title: 'A long noncoding RNA that drives liver fibrosis',
+    text: 'Identified TILAM as an epigenetic driver of hepatic fibrosis and built the data package positioning it as a therapeutic target.',
+    source: 'Hepatology, 2025 (co-first author)',
+    query: 'Conserved long noncoding RNA TILAM promotes liver fibrosis through interaction with PML in hepatic stellate cells',
   },
   {
-    org: 'Flagship Pioneering',
-    role: 'Senior Scientist, Venture Lab 59',
-    start: 'Apr 2020',
-    end: 'Jun 2021',
-    summary: 'Worked on an RNA-targeting platform.',
-    details: [
-      'Built and tested prototypes of bifunctional RNA-targeting ASO and small-molecule conjugates.',
-      'Built an RNA-targeting CRISPR system to identify targetable RNA domains.',
-    ],
+    name: 'DIGIT',
+    title: 'How an RNA helps decide cell fate',
+    text: 'Showed that the long noncoding RNA DIGIT and the protein BRD3 form condensates that regulate endoderm differentiation.',
+    source: 'Nature Cell Biology, 2020 (first author)',
+    query: 'lncRNA DIGIT and BRD3 protein form phase-separated condensates to regulate endoderm differentiation',
   },
   {
-    org: 'Harvard Medical School and MGH',
-    role: 'Instructor in Medicine',
-    note: 'Postdoctoral Research Fellow before that',
-    start: 'Oct 2012',
-    end: 'Apr 2020',
-    summary: 'Discovered RNAs that govern development and disease.',
-    details: [
-      'Discovered the lncRNA TILAM as an epigenetic driver of hepatic fibrosis and built the data package positioning it as a therapeutic target.',
-      'Built the target validation toolkit: a TILAM knockout mouse, iPSC-derived human stellate cells, and CRISPR, RNAi and ASO reagents.',
-      'Discovered previously unknown lncRNAs and RNA modifications governing mammalian development.',
-      'Mentored three trainees, gave more than ten invited and selected talks, and started industry collaborations.',
-    ],
+    name: 'T-PGI',
+    title: 'Programmable genome integration',
+    text: 'An engineered STITCHR system for scarless, programmable integration of DNA into the genome.',
+    source: 'bioRxiv preprint, 2025 (first author)',
+    query: 'T-PGI: an engineered STITCHR system for scarless, programmable genome integration',
   },
+];
+
+// Titles shown before "Show all publications" is pressed (matched on the start of the title).
+export const selected = [
+  'Conserved long noncoding RNA TILAM',
+  'T-PGI',
+  'Durotaxis',
+  'lncRNA DIGIT and BRD3',
+  'DIGIT is a conserved',
+  'm6A RNA modification controls',
+];
+
+export const earlier = [
+  { dates: '2020 to 2021', role: 'Senior Scientist, RNA targeting platform', org: 'Flagship Pioneering, Venture Lab 59' },
+  { dates: '2012 to 2020', role: 'Postdoctoral Research Fellow, then Instructor in Medicine', org: 'Harvard Medical School and Massachusetts General Hospital' },
 ];
 
 export const topics = ['Noncoding RNA', 'RNA modification', 'Genome editing', 'Other'];
